@@ -145,7 +145,7 @@ $(PLUGIN).so: $(WRAPPER) $(ENGINE) $(SHIM) $(PLUGIN).sc.in
 	   echo "build: FAIL  $@ is only $$sz bytes - truncated link."; \
 	   rm -f $@; exit 1; \
 	 fi; \
-	 if ! file $@ 2>/dev/null | grep -q 'shared object'; then \
+	 if ! file $@ 2>/dev/null | grep -qE 'shared object|pie executable'; then \
 	   echo "build: FAIL  $@ is not an ELF shared object:"; \
 	   file $@ | sed 's/^/             /'; \
 	   rm -f $@; exit 1; \
@@ -167,7 +167,7 @@ $(NPLUGIN).so: $(NWRAPPER) $(NENGINE) $(SHIM) $(NPLUGIN).sc.in
 	@rm -f $@
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(NWRAPPER) $(NENGINE) $(SHIM)
 	@sz=$$(wc -c < $@); \
-	 if [ "$$sz" -lt 10000 ] || ! file $@ 2>/dev/null | grep -q 'shared object'; then \
+	 if [ "$$sz" -lt 10000 ] || ! file $@ 2>/dev/null | grep -qE 'shared object|pie executable'; then \
 	   echo "build: FAIL  $@ is not a complete shared object ($$sz bytes)"; rm -f $@; exit 1; \
 	 fi; \
 	 if command -v readelf >/dev/null 2>&1 && ! readelf -l $@ >/dev/null 2>&1; then \
@@ -182,7 +182,7 @@ $(VPLUGIN).so: $(VWRAPPER) ../engine/VariaFilter.h ../engine/svf_math.h $(VPLUGI
 	@rm -f $@
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) -o $@ $(VWRAPPER)
 	@sz=$$(wc -c < $@); \
-	 if [ "$$sz" -lt 4000 ] || ! file $@ 2>/dev/null | grep -q 'shared object'; then \
+	 if [ "$$sz" -lt 4000 ] || ! file $@ 2>/dev/null | grep -qE 'shared object|pie executable'; then \
 	   echo "build: FAIL  $@ is not a complete shared object ($$sz bytes)"; rm -f $@; exit 1; \
 	 fi; \
 	 if command -v readelf >/dev/null 2>&1 && ! readelf -l $@ >/dev/null 2>&1; then \
