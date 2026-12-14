@@ -362,6 +362,15 @@ cd ~/dust/code/norns-dirac/ugen && make install
 then SYSTEM > RESTART. `make install` marks the engine as a source build, so
 the script won't replace it with the prebuilt one.
 
+On a Fates (okyeron images ship Raspbian Buster) this is not optional: the
+prebuilt engine does not load there, and the image already carries g++ 8
+and the SuperCollider headers, so the command above works as-is. One
+Buster quirk: its `file` tool labels the freshly linked plugins
+`pie executable` even though they are valid shared objects (`readelf -h`
+reports `Type: DYN (Shared object file)`, and they `dlopen` fine). The
+build check in the Makefile accepts both wordings for exactly that
+reason.
+
 ---
 
 ## Licence
